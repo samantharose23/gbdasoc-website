@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GBDA Society</title>
+  <meta name="description" content="The student society for Global Business and Digital Arts at the University of Waterloo Stratford School.">
+  <meta name="theme-color" content="#FFFFFF">
+  <!-- Set the theme before anything draws: light first, unless the visitor picked dark with the moon button. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('gbda-theme'); } catch (e) {}
+      if (t !== 'dark') t = 'light';
+      document.documentElement.dataset.theme = t;
+      if (t === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0D0C11';
+    })();
+  </script>
+  <!-- Link preview card. __SITE_URL__ is filled in at build time (see vite.config.js). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GBDA Society">
+  <meta property="og:title" content="GBDA Society">
+  <meta property="og:description" content="Events, people and resources for GBDA students in Stratford.">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:image" content="__SITE_URL__/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GBDA Society logo on a pink and peach gradient">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png">
+  <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <div id="root"></div>
+  <noscript>GBDA Society. Find us on Instagram at @gbdasoc.</noscript>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

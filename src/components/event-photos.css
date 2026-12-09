@@ -1,0 +1,16 @@
+/* Events page photo wall (components/event-photos.jsx). Masonry columns, a soft lift on hover. */
+.ep{display:flex;gap:20px;align-items:flex-start}
+.ep-col{flex:1;min-width:0;display:flex;flex-direction:column}
+.ep-tile{display:block;width:100%;margin:0 0 20px;padding:0;border:0;background:none;text-align:left;color:var(--ink);cursor:pointer}
+.ep-img{display:block;width:100%;height:auto!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease}
+.ep-tile:hover .ep-img{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(17,17,17,.45)}
+.ep-cap{display:block;padding:12px 4px 0;font-size:16px;letter-spacing:-0.02em}
+.ep-cap span{color:var(--muted)}
+.ep-view{position:fixed;inset:0;z-index:85;background:rgba(17,17,17,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:clamp(56px,6vw,80px) clamp(12px,8vw,96px);animation:pageIn .35s both}
+.ep-view figure{margin:0;width:min(1100px,100%);display:flex;flex-direction:column;gap:14px;animation:pageIn .4s cubic-bezier(.2,.8,.2,1) both}
+.ep-view-img{width:100%;height:min(76vh,760px)!important;aspect-ratio:auto!important;background:transparent}
+.ep-view figcaption{color:#fff;font-size:18px;letter-spacing:-0.02em;text-align:center}
+.ep-view figcaption span{color:#C9C9D1}
+.ep-arrow,.ep-close{position:fixed;z-index:2;width:56px;height:56px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:22px}
+.ep-arrow{top:50%;translate:0 -50%}
+.ep-close{top:16px;right:16px;font-size:28px}

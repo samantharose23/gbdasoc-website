@@ -1,0 +1,9 @@
+# Netlify builds the site from this repo on every push.
+# The build first pulls the newest events from Luma and the Stratford School calendar (scripts/sync-luma.mjs).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  SITE_URL = "https://gbdasoc.com"

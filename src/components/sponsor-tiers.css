@@ -1,0 +1,24 @@
+/* Sponsorship tier cards (Sponsors page). */
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:stretch}
+.st-grid>.rv{display:flex}
+.st-card{flex:1;display:flex;flex-direction:column;gap:14px;border-radius:32px;padding:clamp(24px,3vw,36px)}
+.st-name{margin:0;font-size:22px;letter-spacing:-0.03em}
+.st-price{margin:0;font-size:clamp(64px,7vw,104px);line-height:.9}
+.st-plus{font-size:.5em;vertical-align:top;margin-left:2px}
+.st-perks{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.st-perks li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:16px;line-height:1.35}
+.st-perks li.off{color:var(--muted)}
+.st-mark{font-weight:600}
+.st-perks li.on .st-mark{color:var(--ink)}
+.st-go{align-self:flex-start;margin-top:8px}
+.st-go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.st-note{margin:20px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2);max-width:720px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Past partner logos (Sponsors page). */
+.pt{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding-top:28px;border-top:1px solid var(--line)}
+.pt .eyebrow{margin:0}
+.pt-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px}
+.pt-item{display:flex;flex-direction:column;align-items:center;gap:14px;border:1.5px solid #E6E6EC;border-radius:24px;padding:26px 36px 18px;background:#fff}
+.pt-logo{height:clamp(40px,4vw,56px);width:auto;display:block}
+.pt-what{font-size:14px;color:#5E5E66}/* stays dark: the logo tile is white in both themes */

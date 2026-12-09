@@ -1,0 +1,257 @@
+/* Colour tokens. Light is the default; [data-theme="dark"] on <html> switches to dark.
+   The theme is set before the page draws (index.html) and changed by the toggle in the nav. */
+:root{color-scheme:light;
+  --bg:#fff;--surface:#fff;--surface-2:#F6F5FA;--field:rgba(255,255,255,.85);
+  --ink:#111;--on-ink:#fff;--ink-2:#3A3A3F;--muted:#5E5E66;--faint:#85858E;
+  --line:#EFEFF3;--line-2:#E6E6EC;--hair:rgba(17,17,17,.12);
+  --glass:rgba(255,255,255,.72);--nav-glass:rgba(255,255,255,.9);--glass-strong:rgba(255,255,255,.96);
+  --night:#111;
+  --pink-text:#D6184F;--sky-text:#1A5FE0;--violet-text:#704BFE;
+  --violet-soft:#F3F0FF;--violet-line:#D9D0FF;
+  --fx-edge:#E3E1EE;--fx-room:#ECEBF2;
+  --blob-opacity:.95;--shine:rgba(255,255,255,.55);
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0D0C11;--surface:#17161C;--surface-2:#1F1E25;--field:rgba(23,22,28,.85);
+  --ink:#F3F1F6;--on-ink:#111;--ink-2:#C8C5D0;--muted:#A19DAB;--faint:#6C6975;
+  --line:#25232B;--line-2:#34313B;--hair:rgba(255,255,255,.14);
+  --glass:rgba(23,22,28,.72);--nav-glass:rgba(23,22,28,.9);--glass-strong:rgba(13,12,17,.96);
+  --night:#1B1A21;
+  --pink-text:#FF6F98;--sky-text:#6FA8FF;--violet-text:#A792FF;
+  --violet-soft:#221D3A;--violet-line:#3E3470;
+  --fx-edge:#2A2832;--fx-room:#2C2A33;
+  --blob-opacity:.32;--shine:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Helvetica Neue','Inter Tight',Helvetica,Arial,sans-serif;letter-spacing:-0.02em;-webkit-font-smoothing:antialiased}
+a{color:var(--pink-text);text-decoration:none}a:hover{color:var(--ink)}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+::selection{background:#FFC2D6;color:#111}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+/* Gradient text only paints inside its box, and tight tracking pushes the last letter past the edge.
+   Blocks get room on the right (left-aligned text does not move). Spans hug their text, so they get room
+   on both sides, pulled back with margins. span.gt outranks .display, which resets margins. */
+.gt{background-clip:text;-webkit-background-clip:text;color:transparent;padding-top:.1em;margin-top:-.1em;padding-bottom:.18em;margin-bottom:-.12em;padding-right:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+span.gt{padding-inline:.1em;margin-inline:-.1em}
+.gt-sunset{background-image:linear-gradient(180deg,#FF4179 0%,#FF9277 100%)}
+.gt-sky{background-image:linear-gradient(90deg,#1F6FFF 0%,#3AA0FF 100%)}
+.gt-violet{background-image:linear-gradient(180deg,#704BFE 0%,#5F80FF 100%)}
+.gt-flow{background-image:linear-gradient(90deg,#FF4179,#FF9277,#FFC296,#7BB7FF,#704BFE,#FF4179);background-size:300% 100%;animation:flow 14s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.display{font-weight:500;letter-spacing:-0.05em;line-height:1.02;margin:0;text-wrap:balance}
+.eyebrow{font-size:clamp(18px,1.6vw,24px);letter-spacing:-0.03em;margin:0}
+.lead{font-size:clamp(17px,1.4vw,21px);line-height:1.4;color:var(--ink-2);margin:0;text-wrap:pretty;max-width:600px}
+.label{font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted)}
+
+/* pills & buttons */
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:.32em .9em;font-size:15px;line-height:1.1;white-space:nowrap;border:1.5px solid currentColor;color:var(--pink-text);background:transparent}
+.pill.fill{background:#D6184F;border-color:#D6184F;color:#fff}
+.pill.sky{color:var(--sky-text)}.pill.violet{color:var(--violet-text)}
+.btn,.btn.pink,.btn.ghost{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 20px;font-size:14.5px;border:0;background:#D6184F;color:#fff;box-shadow:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .35s;will-change:transform}
+.btn:hover,.btn.pink:hover,.btn.ghost:hover{background:#B8103F;color:#fff;box-shadow:0 14px 34px -12px rgba(214,24,79,.55)}
+.btn .arr{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn:active{transform:scale(.97)!important}
+.chip{border-radius:999px;padding:9px 16px;font-size:14px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);transition:all .25s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1240px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 22px;border-radius:999px;background:var(--nav-glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 rgba(17,17,17,.04),0 10px 40px -18px rgba(17,17,17,.25);transition:padding .3s,top .3s}
+.nav.scrolled{top:10px}
+.nav-links{display:flex;gap:2px;position:relative}
+.nav-links a{white-space:nowrap;position:relative;z-index:1;color:var(--ink);font-size:14.5px;padding:9px 13px;border-radius:999px;transition:color .25s}
+.nav-links a.on{color:var(--on-ink)}
+.nav-ind{position:absolute;top:0;height:100%;border-radius:999px;background:var(--ink);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:0}
+.nav-burger{display:none;place-items:center;flex-shrink:0;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:var(--ink);color:var(--on-ink)}
+.nav-burger svg{width:20px;height:20px;display:block;overflow:visible}
+.nav-burger path{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transform-origin:10px 10px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.nav-burger.open path:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.nav-burger.open path:nth-child(2){opacity:0}
+.nav-burger.open path:nth-child(3){transform:translateY(-4px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.nav-burger path{transition:none}}
+/* Narrow windows: Follow us goes first (1000px), then the links fold into the Menu button (900px). */
+@media (max-width:1000px){.nav .btn{display:none}}
+@media (max-width:900px){.nav-links{display:none}.nav-burger{display:grid}}
+.mnav{position:fixed;inset:0;z-index:49;background:var(--glass-strong);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 32px;opacity:0;pointer-events:none;transition:opacity .35s}
+.mnav.open{opacity:1;pointer-events:auto}
+.mnav a{font-size:min(44px,9.4vw);white-space:nowrap;font-weight:500;letter-spacing:-0.05em;color:var(--ink);transform:translateY(20px);opacity:0;transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.mnav.open a{transform:none;opacity:1}
+
+/* glow field */
+/* contain keeps the moving blobs' repaints inside the glow box, so scrolling the page stays smooth. */
+.glow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;contain:strict}
+.blob{position:absolute;left:0;top:0;border-radius:50%;opacity:var(--blob-opacity);will-change:transform}
+/* No blend mode: on these light grounds the dark dots look the same, and multiply forced a full repaint every frame. */
+.grain{position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(17,17,17,.06) 1px,transparent 1px);background-size:3px 3px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.split span{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.split.in span{opacity:1;transform:none}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg);position:relative;z-index:2}
+.marq-track{display:flex;gap:40px;width:max-content;padding:18px 0;animation:marq 38s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq-track span{font-size:clamp(22px,2.4vw,34px);letter-spacing:-0.045em;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:40px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* cards */
+.ecard{position:relative;border-radius:28px;overflow:hidden;min-height:440px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform-style:preserve-3d;cursor:pointer;isolation:isolate}
+.ecard:hover{box-shadow:0 40px 80px -40px rgba(17,17,17,.35)}
+.ecard .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),var(--shine),transparent 60%);opacity:0;transition:opacity .4s;z-index:1}
+.ecard:hover .shine{opacity:1}
+.ecard>*{position:relative;z-index:2}
+.bg-sunset{background:radial-gradient(60% 60% at 10% 10%,#FFC2D6,transparent 70%),radial-gradient(60% 60% at 95% 5%,#FFE1A8,transparent 70%),radial-gradient(60% 60% at 5% 100%,#C1EAFE,transparent 70%),radial-gradient(60% 60% at 100% 100%,#FFC2D6,transparent 70%),#FFF9F4}
+.bg-sky{background:radial-gradient(60% 70% at 90% 5%,#7BB7FF,transparent 70%),radial-gradient(60% 60% at 0% 100%,#C1EAFE,transparent 70%),linear-gradient(180deg,#F1F8FE,#DDF1FE)}
+.bg-violet{background:radial-gradient(55% 60% at 90% 5%,#D9D2FF,transparent 70%),radial-gradient(60% 55% at 50% 115%,#A994FF,transparent 70%),radial-gradient(50% 60% at 0% 20%,#C6D8FF,transparent 70%),#F7F6FF}
+.bg-clean{background:radial-gradient(45% 80% at 100% 50%,#FFD3DF,transparent 70%),#fff;box-shadow:inset 0 0 0 1px #EFEFF3}
+
+.signoff{display:inline-flex;align-items:center;gap:6px;font-size:15px;letter-spacing:-0.04em;color:var(--ink);text-transform:uppercase}
+.signoff img{height:15px;display:block}
+
+.sect{position:relative;padding:clamp(80px,11vw,160px) 0}
+.grid{display:grid;gap:20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field input,.field textarea,.field select{font:inherit;font-size:16px;letter-spacing:-0.01em;padding:15px 18px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--field);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(214,24,79,.12)}
+.field textarea{min-height:130px;resize:vertical}
+
+.page-enter{animation:pageIn .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+.spin-slow{animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.cursor-dot{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:#D6184F;pointer-events:none;z-index:100;mix-blend-mode:multiply;transition:width .3s,height .3s,background .3s,opacity .3s;transform:translate(-50%,-50%)}
+.cursor-dot.big,:root[data-theme="dark"] .cursor-dot.big{width:64px;height:64px;background:rgba(255,65,121,.16);box-shadow:inset 0 0 0 1.5px #FF4179;mix-blend-mode:normal}
+@media (hover:none){.cursor-dot{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.split span{opacity:1;transform:none}}
+.sw{clip-path:inset(-0.1em -0.5em -0.14em -0.5em);padding-bottom:.1em;margin-bottom:-.1em;vertical-align:top}
+.ft-link{position:relative;align-self:flex-start;font-size:18px;color:#fff;letter-spacing:-0.02em;transition:color .25s;padding:4px 0;margin:-4px 0}
+.ft-link::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#FF4179,#FFC296);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ft-link:hover{color:#fff}.ft-link:hover::after{transform:scaleX(1);transform-origin:left}
+.ft-big .ft-arr{display:inline-block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ft-big:hover .ft-arr{transform:translate(8px,-8px) rotate(8deg)}
+.ft-top{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.ft-top:hover{transform:translateY(-6px) rotate(-8deg);box-shadow:0 20px 50px -18px rgba(255,65,121,.8)}
+.ft-live{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.mega img,.ft-mega span{display:inline-block;white-space:pre;transform:translateY(105%) rotate(6deg);transition:transform 1s cubic-bezier(.16,1,.3,1),color .3s}
+.mega.in img,.mega.in .ft-mega span{transform:none}
+.ft-mega span:hover{color:#FF9277}
+.gcard{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.gcard:hover{transform:translateY(-6px);box-shadow:0 40px 70px -40px rgba(17,17,17,.45)}
+.gview{transform:translateY(10px);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s,background .25s}
+.gcard:hover .gview,.gview:focus-visible{transform:none;opacity:1}.gview:hover{background:#704BFE!important}
+@media (hover:none){.gview{transform:none;opacity:1}}
+
+/* Keyboard focus: a visible ring on every link, button and focusable card (pink reads on light and dark sections).
+   Components with their own :focus-visible style above keep it, since those rules are more specific. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #D6184F;outline-offset:3px}
+:where(a,button,[tabindex]):focus:not(:focus-visible){outline:none}
+.field :is(input,textarea,select):focus-visible{outline:none}
+
+/* Dark theme: deep tinted versions of the pastel card backgrounds, lighter gradient text,
+   a white signature logo, and a cursor dot that shows on dark. */
+:root[data-theme="dark"] .gt-sky{background-image:linear-gradient(90deg,#4D8DFF 0%,#6FC0FF 100%)}
+:root[data-theme="dark"] .gt-violet{background-image:linear-gradient(180deg,#A792FF 0%,#7FA0FF 100%)}
+:root[data-theme="dark"] .bg-sunset{background:radial-gradient(60% 60% at 10% 10%,#5B1E36,transparent 70%),radial-gradient(60% 60% at 95% 5%,#4A3518,transparent 70%),radial-gradient(60% 60% at 5% 100%,#15324A,transparent 70%),radial-gradient(60% 60% at 100% 100%,#5B1E36,transparent 70%),#1A1216}
+:root[data-theme="dark"] .bg-sky{background:radial-gradient(60% 70% at 90% 5%,#1C4A8C,transparent 70%),radial-gradient(60% 60% at 0% 100%,#123A4F,transparent 70%),linear-gradient(180deg,#0F1823,#0E2233)}
+:root[data-theme="dark"] .bg-violet{background:radial-gradient(55% 60% at 90% 5%,#34286B,transparent 70%),radial-gradient(60% 55% at 50% 115%,#3B2C80,transparent 70%),radial-gradient(50% 60% at 0% 20%,#1E2B57,transparent 70%),#15131F}
+:root[data-theme="dark"] .bg-clean{background:radial-gradient(45% 80% at 100% 50%,#4A1A2A,transparent 70%),var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-theme="dark"] .signoff:not(.white) img{filter:invert(1)}
+:root[data-theme="dark"] .cursor-dot{mix-blend-mode:normal;background:#FF6F98}
+:root[data-theme="dark"] .grain{opacity:0}
+
+/* Theme toggle in the nav. */
+.theme-btn{width:44px;height:44px;flex-shrink:0;border-radius:50%;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0;transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.theme-btn:hover{border-color:var(--ink);transform:rotate(-20deg)}
+.theme-btn svg{width:20px;height:20px;display:block}
+.nav-end{display:flex;align-items:center;gap:8px}
+
+/* Theme switch reveal: the new theme grows out of the toggle (animated in lib/theme.js). */
+.theme-vt::view-transition-old(root),.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.theme-vt::view-transition-new(root){z-index:2}
+/* Event card to pop-up morph (lib/morph.js). */
+::view-transition-group(ev-morph){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(ev-morph),::view-transition-new(ev-morph){height:100%;object-fit:cover}
+
+/* Cursor tools (see Cursor in core.jsx). */
+.cursor-dot.tool,:root[data-theme="dark"] .cursor-dot.tool{width:42px;height:42px;background:var(--ink);color:var(--on-ink);mix-blend-mode:normal;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(17,17,17,.45)}
+.cursor-dot.tool svg{width:22px;height:22px;display:block}
+
+/* Easter eggs (lib/easter-eggs.js). */
+.egg-rain{position:fixed;inset:0;z-index:120;pointer-events:none;overflow:hidden}
+.egg-rain img{position:absolute;top:-90px;animation:egg-fall linear forwards}
+@keyframes egg-fall{to{transform:translate(var(--drift),calc(100vh + 120px)) rotate(var(--spin))}}
+.egg-toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;z-index:121;padding:14px 22px;border-radius:999px;background:linear-gradient(90deg,#FF4179,#704BFE);color:#fff;font-size:16px;letter-spacing:-.02em;box-shadow:0 20px 40px -16px rgba(112,75,254,.6);animation:egg-toast 3.8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes egg-toast{0%{opacity:0;translate:-50% 20px}10%,85%{opacity:1;translate:-50% 0}100%{opacity:0;translate:-50% 10px}}
+
+/* Card hover (Resources, On Air episodes): a tinted background fades in behind the row. */
+.hcard{position:relative;isolation:isolate}
+.hcard>.hcard-bg{position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .35s ease;z-index:-1;pointer-events:none}
+.hcard:hover>.hcard-bg,.hcard:focus-visible>.hcard-bg{opacity:1}
+
+/* Search fields with a magnifying glass. */
+.search{position:relative;display:block}
+.search svg{position:absolute;left:16px;top:50%;width:18px;height:18px;translate:0 -50%;color:var(--muted);pointer-events:none}
+.search input{width:100%;padding-left:44px!important}
+
+/* About: coordinators as a names list (CoordList in pages/about-events.jsx). */
+.coord-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:clamp(20px,3vw,32px) 20px}
+.coord-role{border-top:1px solid var(--line);padding-top:14px}
+.coord-role h3{margin:0 0 8px;font-size:13.5px;font-weight:400;color:var(--muted);letter-spacing:-0.01em}
+.coord-role ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.coord-name{position:relative;display:inline-block;font-size:clamp(17px,1.5vw,20px);letter-spacing:-0.04em;color:var(--ink)}
+a.coord-name:hover{color:var(--pink-text)}
+.coord-face{display:none}
+@media (hover:hover){
+  .coord-face{display:block;position:absolute;left:calc(100% + 10px);top:50%;width:44px;height:44px;border-radius:50%;object-fit:cover;opacity:0;scale:.8;translate:0 -50%;transition:opacity .25s,scale .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;box-shadow:0 10px 24px -10px rgba(17,17,17,.45)}
+  .coord-name:hover .coord-face{opacity:1;scale:1}
+}
+
+/* Large button (Student spotlight submit). Same style as every other button, just bigger. */
+.btn.lg{padding:18px 30px;font-size:17px}
+.btn.sm{padding:8px 14px;font-size:13px;gap:7px}
+.btn.icon{width:44px;height:44px;padding:0;justify-content:center}.btn.icon.sm{width:36px;height:36px}
+.btn.icon svg{width:18px;height:18px}.btn.icon.sm svg{width:15px;height:15px}
+/* Student spotlight popup: arrows, dots and count over the project's media. */
+.sg-step{position:absolute;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--glass-strong);color:var(--ink);font-size:18px;box-shadow:0 8px 20px -10px rgba(17,17,17,.4)}
+/* Spotlight popup media. Side by side it fills the height; stacked on phones it takes a 4:3 box so the text below stays in reach, and the whole card scrolls. */
+.sg-media{position:relative;min-height:min(62vh,560px)}
+@media (max-width:760px){.sg-media{min-height:0;aspect-ratio:4/3}}
+.sg-dots{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:2;display:flex;gap:6px;padding:7px 10px;border-radius:999px;background:var(--glass-strong)}
+.sg-dots span{width:7px;height:7px;border-radius:50%;background:var(--faint);transition:background .25s,width .25s}
+.sg-dots span.on{width:18px;border-radius:7px;background:var(--ink)}
+.sg-dots.up{bottom:auto;top:16px} /* on a video, move clear of the play bar */
+.sg-count{position:absolute;top:14px;left:14px;z-index:2;padding:5px 11px;border-radius:999px;font-size:12px;background:var(--glass-strong);color:var(--ink)}
+.sg-proj{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sg-proj button{border:0;background:none;padding:6px 8px;border-radius:999px;font-size:13px;color:var(--ink);transition:background .25s}
+.sg-proj button:hover{background:var(--surface-2)}
+
+/* Contact: past partners row. Logo tiles stay white in both themes so brand logos read correctly. */
+.partners{width:100%;display:flex;flex-direction:column;gap:14px;padding-top:24px;border-top:1px solid var(--hair)}
+.partners-h{margin:0;font-size:15px;color:var(--ink-2)}
+.partners ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.partners li{display:flex;flex-direction:column;align-items:center;gap:12px;border-radius:22px;padding:22px 32px 16px;background:#fff;box-shadow:0 10px 30px -18px rgba(17,17,17,.35)}
+.partners img{height:clamp(36px,3.6vw,48px);width:auto;display:block}
+.partners span{font-size:13px;color:#5E5E66}
+
+/* Calendar day cells: pop in when the month changes, grow a little on hover (components/calendar.jsx). */
+.cal-day{animation:cal-pop .55s cubic-bezier(.34,1.56,.64,1) backwards;transition:background .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.cal-day:hover{transform:scale(1.06)}
+@keyframes cal-pop{from{transform:scale(.5);opacity:0}}
+.partners-word{display:flex;align-items:center;height:clamp(36px,3.6vw,48px);font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-0.035em;color:#111}
+
+/* Touch screens: bigger tap areas for small links and buttons. Negative margins keep the layout where it was. */
+.cal-jump{padding:7px 13px;font-size:13px}
+.nav-home{display:inline-flex;align-items:center;padding:12px 6px;margin:-12px -6px}
+@media (pointer:coarse){
+  .ft-link{padding:10px 0;margin:-10px 0}
+  .cal-jump{padding:11px 15px}
+  .btn.icon.sm{width:42px;height:42px}
+}

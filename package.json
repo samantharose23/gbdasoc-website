@@ -1,0 +1,23 @@
+{
+  "name": "gbda-society-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-luma": "node scripts/sync-luma.mjs",
+    "predev": "node scripts/sync-luma.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/sync-luma.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@liveblocks/client": "^3.25.0",
+    "gsap": "^3.13.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "vite": "^8.3.4"
+  }
+}

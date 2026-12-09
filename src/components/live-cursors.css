@@ -1,0 +1,10 @@
+/* Live cursors (Figma-style multiplayer). */
+.lc-layer{position:absolute;left:0;top:0;width:100%;height:0;z-index:98;pointer-events:none}
+.lc-cursor{position:absolute;left:0;top:0;display:flex;align-items:flex-start;transition:transform .12s linear;will-change:transform;animation:lc-in .3s cubic-bezier(.2,.8,.2,1)}
+.lc-cursor svg{display:block;filter:drop-shadow(0 2px 3px rgba(17,17,17,.25))}
+.lc-name{margin:14px 0 0 -2px;padding:4px 9px;border-radius:999px 999px 999px 4px;color:#fff;font-size:12.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(17,17,17,.35)}
+.lc-ping{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid;animation:lc-ping .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes lc-in{from{opacity:0;scale:.6}}
+@keyframes lc-ping{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){.lc-cursor{transition:none}}
