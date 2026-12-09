@@ -5,3 +5,5 @@ dist
 .DS_Store
 share-build
 *.zip
+archive/
+public/docs/
