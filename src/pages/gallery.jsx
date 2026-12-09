@@ -57,12 +57,13 @@ function GalleryTile({ p, i, onOpen }) {
         {media.length > 1 && <span className="pill" style={{ position: 'absolute', top: 14, right: 14, fontSize: 12, background: 'var(--glass-strong)', color: 'var(--ink)', borderColor: 'transparent', pointerEvents: 'none' }}>{countLabel(media)}</span>}
         <button className="gview" onClick={(e) => { e.stopPropagation(); onOpen(i); }} data-hover="" style={{ position: 'absolute', right: 14, bottom: 14, border: 0, borderRadius: 999, padding: '10px 16px', fontSize: 14, background: 'var(--ink)', color: 'var(--on-ink)' }}>View project</button>
       </div>
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 10, padding: '14px 4px 0', flexWrap: 'wrap' }}>
-        <button onClick={() => onOpen(i)} data-hover="" style={{ minWidth: 0, border: 0, background: 'none', padding: 0, textAlign: 'left', color: 'var(--ink)' }}>
+      {/* The LinkedIn button always stays on the right; a long title wraps onto a second line instead of pushing it down */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '14px 4px 0' }}>
+        <button onClick={() => onOpen(i)} data-hover="" style={{ flex: '1 1 auto', minWidth: 0, border: 0, background: 'none', padding: 0, textAlign: 'left', color: 'var(--ink)' }}>
           <div style={{ fontSize: 19, fontWeight: 500, letterSpacing: '-0.035em' }}>{p.title}</div>
           <div style={{ fontSize: 14, color: 'var(--muted)', whiteSpace: 'nowrap' }}>{p.student}{p.year ? ' · ' + p.year : ''}</div>
         </button>
-        <LinkedInBtn href={p.linkedin} label={p.student} small />
+        <span style={{ flex: 'none' }}><LinkedInBtn href={p.linkedin} label={p.student} small /></span>
       </div>
     </div>
   );
