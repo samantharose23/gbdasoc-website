@@ -85,3 +85,13 @@ The calendar is the Luma account "GBDA Society". Its id is in `luma` in `src/dat
 Whether an event shows as upcoming or past is worked out from its dates in `calendar` in
 `src/data.js`, so add a calendar line for every new event. An event with no date yet can
 set `status: 'upcoming'` until it has one.
+
+## How the site updates itself (since 2026-12-09)
+
+- The code lives on GitHub at samantharose23/gbdasoc-website (public). Netlify builds and publishes every push to `main`, so there is no more dragging `dist` onto Netlify.
+- Every build, and a GitHub Action every morning at 6am (`.github/workflows/refresh-events.yml`), runs `scripts/sync-luma.mjs`, which pulls:
+  - GBDA Society events from the Luma calendar (`src/luma-events.json`)
+  - Stratford School events from the school's iCal feed (`src/school-events.json`)
+  - Waterloo's key academic dates from the Registrar's Important Dates page (`src/key-dates.json`). Co-op dates are left out on purpose.
+- Run the refresh by hand: GitHub > Actions > Refresh events > Run workflow.
+- `archive/` and `public/docs/` stay on this computer only and are not in the repo.
