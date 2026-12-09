@@ -29,8 +29,6 @@ const KEYS_BY_DAY = (() => {
 })();
 const short = (s) => new Date(s + 'T12:00').toLocaleDateString('en-CA', { month: 'short', day: 'numeric' });
 const span = (k) => (k.end === k.date ? short(k.date) : `${short(k.date)} to ${short(k.end)}`);
-const daysUntil = (s) => Math.round((new Date(s + 'T12:00') - new Date(TODAY + 'T12:00')) / 864e5);
-const countdown = (k) => { if (k.date <= TODAY) return k.end === k.date || k.end === TODAY ? 'Today' : 'Now'; const n = daysUntil(k.date); return n === 1 ? 'Tomorrow' : `In ${n} days`; };
 
 function EventCalendar({ onOpen }) {
   const D = DATA;
@@ -71,7 +69,6 @@ function EventCalendar({ onOpen }) {
   const shift = (n) => { setDir(n); setYm(([yy, mm]) => { const t = new Date(yy, mm + n, 1); if (beforeEarliest(t.getFullYear(), t.getMonth())) return [yy, mm]; setSel(pickFor(t.getFullYear(), t.getMonth())); return [t.getFullYear(), t.getMonth()]; }); };
   const atEarliest = y === EARLIEST[0] && m === EARLIEST[1];
   const selKeys = KEYS_BY_DAY[sel] || [];
-  const comingUp = KEYDATES.filter((k) => k.end >= TODAY).slice(0, 4);
   const monthEvents = Object.keys(byDate).filter((k) => k.startsWith(`${y}-${String(m + 1).padStart(2, '0')}`)).sort();
   const selEvents = byDate[sel] || [];
   const selDate = new Date(sel + 'T12:00');
@@ -157,18 +154,6 @@ function EventCalendar({ onOpen }) {
             </a>
           ))}
         </div>
-        {comingUp.length > 0 && (
-          <div style={{ borderRadius: 24, padding: '16px 20px', boxShadow: 'inset 0 0 0 1px var(--line)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <span className="label">Coming up at Waterloo</span>
-            {comingUp.map((x, i) => (
-              <button key={i} onClick={() => { const [yy, mm] = x.date.split('-').map(Number); if (!beforeEarliest(yy, mm - 1)) { setDir(0); setYm([yy, mm - 1]); setSel(x.date < TODAY ? TODAY : x.date); } }}
-                style={{ border: 0, background: 'none', padding: 0, display: 'grid', gridTemplateColumns: '1fr auto', gap: 12, alignItems: 'baseline', textAlign: 'left', color: 'var(--ink)', cursor: 'pointer' }}>
-                <span style={{ fontSize: 16, letterSpacing: '-0.02em' }}>{x.title} <span style={{ color: 'var(--muted)' }}>· {span(x)}</span></span>
-                <span style={{ fontSize: 13, color: x.date <= TODAY ? EV.text : 'var(--muted)', whiteSpace: 'nowrap' }}>{countdown(x)}</span>
-              </button>
-            ))}
-          </div>
-        )}
         <div style={{ borderRadius: 24, padding: '16px 20px', boxShadow: 'inset 0 0 0 1px var(--line)', display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           <span className="label">Jump to</span>
           {[...new Set(D.calendar.map((c) => c.date.slice(0, 7)))].filter((k) => k >= '2026-09').sort().slice(-8).map((k) => {
