@@ -1,0 +1,402 @@
+[
+  {
+    "date": "2026-09-07",
+    "end": "2026-09-07",
+    "title": "Labour Day",
+    "kind": "holiday",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/labour-day"
+  },
+  {
+    "date": "2026-09-09",
+    "end": "2026-09-09",
+    "title": "Classes begin",
+    "kind": "term",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/classes-begin"
+  },
+  {
+    "date": "2026-09-22",
+    "end": "2026-09-22",
+    "title": "Last day to add a class",
+    "kind": "deadline",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/add-period-ends"
+  },
+  {
+    "date": "2026-09-25",
+    "end": "2026-10-05",
+    "title": "Course selection for next term",
+    "kind": "deadline",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/course-selection-period"
+  },
+  {
+    "date": "2026-09-29",
+    "end": "2026-09-29",
+    "title": "Last day to drop a class (no record)",
+    "kind": "deadline",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/last-day-to-drop-a-class-from-the-academic-record"
+  },
+  {
+    "date": "2026-10-02",
+    "end": "2026-10-02",
+    "title": "Final exam schedule released",
+    "kind": "exam",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/final-examination-schedule-released"
+  },
+  {
+    "date": "2026-10-10",
+    "end": "2026-10-18",
+    "title": "Reading Week",
+    "kind": "term",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/reading-week"
+  },
+  {
+    "date": "2026-11-23",
+    "end": "2026-11-24",
+    "title": "Enrolment opens for next term",
+    "kind": "deadline",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/dropadd-period-begins"
+  },
+  {
+    "date": "2026-11-24",
+    "end": "2026-11-24",
+    "title": "Last day to drop with a WD",
+    "kind": "deadline",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/drop-with-wd-ends"
+  },
+  {
+    "date": "2026-12-08",
+    "end": "2026-12-08",
+    "title": "Classes end",
+    "kind": "term",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/classes-end"
+  },
+  {
+    "date": "2026-12-09",
+    "end": "2026-12-09",
+    "title": "Study days, no classes",
+    "kind": "exam",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/pre-examination-study-days"
+  },
+  {
+    "date": "2026-12-09",
+    "end": "2026-12-09",
+    "title": "Last day to drop with a WF",
+    "kind": "deadline",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/drop-with-wf-ends"
+  },
+  {
+    "date": "2026-12-10",
+    "end": "2026-12-23",
+    "title": "Final exams",
+    "kind": "exam",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/final-examination-period"
+  },
+  {
+    "date": "2026-12-17",
+    "end": "2026-12-17",
+    "title": "Tuition and fees due",
+    "kind": "money",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/tuition-and-fees-due"
+  },
+  {
+    "date": "2026-12-24",
+    "end": "2026-12-31",
+    "title": "University closed for the holidays",
+    "kind": "holiday",
+    "term": "Fall 2026",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/university-holiday-closure"
+  },
+  {
+    "date": "2027-01-01",
+    "end": "2027-01-03",
+    "title": "University closed for the holidays",
+    "kind": "holiday",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/university-holiday-closure"
+  },
+  {
+    "date": "2027-01-11",
+    "end": "2027-01-11",
+    "title": "Classes begin",
+    "kind": "term",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/classes-begin"
+  },
+  {
+    "date": "2027-01-22",
+    "end": "2027-01-22",
+    "title": "Last day to add a class",
+    "kind": "deadline",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/add-period-ends"
+  },
+  {
+    "date": "2027-01-25",
+    "end": "2027-02-02",
+    "title": "Course selection for next term",
+    "kind": "deadline",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/course-selection-period"
+  },
+  {
+    "date": "2027-01-29",
+    "end": "2027-01-29",
+    "title": "Last day to drop a class (no record)",
+    "kind": "deadline",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/last-day-to-drop-a-class-from-the-academic-record"
+  },
+  {
+    "date": "2027-02-05",
+    "end": "2027-02-05",
+    "title": "Final exam schedule released",
+    "kind": "exam",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/final-examination-schedule-released"
+  },
+  {
+    "date": "2027-02-13",
+    "end": "2027-02-21",
+    "title": "Reading Week",
+    "kind": "term",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/reading-week"
+  },
+  {
+    "date": "2027-02-15",
+    "end": "2027-02-15",
+    "title": "Family Day",
+    "kind": "holiday",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/family-day"
+  },
+  {
+    "date": "2027-03-22",
+    "end": "2027-03-23",
+    "title": "Enrolment opens for next term",
+    "kind": "deadline",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/dropadd-period-begins"
+  },
+  {
+    "date": "2027-03-26",
+    "end": "2027-03-26",
+    "title": "Good Friday",
+    "kind": "holiday",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/good-friday"
+  },
+  {
+    "date": "2027-03-29",
+    "end": "2027-03-29",
+    "title": "Last day to drop with a WD",
+    "kind": "deadline",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/drop-with-wd-ends"
+  },
+  {
+    "date": "2027-04-12",
+    "end": "2027-04-12",
+    "title": "Classes end",
+    "kind": "term",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/classes-end"
+  },
+  {
+    "date": "2027-04-13",
+    "end": "2027-04-14",
+    "title": "Study days, no classes",
+    "kind": "exam",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/pre-examination-study-days"
+  },
+  {
+    "date": "2027-04-14",
+    "end": "2027-04-14",
+    "title": "Last day to drop with a WF",
+    "kind": "deadline",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/drop-with-wf-ends"
+  },
+  {
+    "date": "2027-04-15",
+    "end": "2027-04-30",
+    "title": "Final exams",
+    "kind": "exam",
+    "term": "Winter 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/final-examination-period"
+  },
+  {
+    "date": "2027-04-26",
+    "end": "2027-04-26",
+    "title": "Tuition and fees due",
+    "kind": "money",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/tuition-and-fees-due"
+  },
+  {
+    "date": "2027-05-10",
+    "end": "2027-05-10",
+    "title": "Classes begin",
+    "kind": "term",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/classes-begin"
+  },
+  {
+    "date": "2027-05-21",
+    "end": "2027-05-21",
+    "title": "Last day to add a class",
+    "kind": "deadline",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/add-period-ends"
+  },
+  {
+    "date": "2027-05-24",
+    "end": "2027-05-24",
+    "title": "Victoria Day",
+    "kind": "holiday",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/victoria-day"
+  },
+  {
+    "date": "2027-05-31",
+    "end": "2027-05-31",
+    "title": "Last day to drop a class (no record)",
+    "kind": "deadline",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/last-day-to-drop-a-class-from-the-academic-record"
+  },
+  {
+    "date": "2027-06-04",
+    "end": "2027-06-04",
+    "title": "Final exam schedule released",
+    "kind": "exam",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/final-examination-schedule-released"
+  },
+  {
+    "date": "2027-07-01",
+    "end": "2027-07-01",
+    "title": "Canada Day",
+    "kind": "holiday",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/canada-day"
+  },
+  {
+    "date": "2027-07-21",
+    "end": "2027-07-21",
+    "title": "Last day to drop with a WD",
+    "kind": "deadline",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/drop-with-wd-ends"
+  },
+  {
+    "date": "2027-08-02",
+    "end": "2027-08-02",
+    "title": "Civic Holiday",
+    "kind": "holiday",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/civic-holiday"
+  },
+  {
+    "date": "2027-08-05",
+    "end": "2027-08-05",
+    "title": "Classes end",
+    "kind": "term",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/classes-end"
+  },
+  {
+    "date": "2027-08-06",
+    "end": "2027-08-06",
+    "title": "Study days, no classes",
+    "kind": "exam",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/pre-examination-study-days"
+  },
+  {
+    "date": "2027-08-06",
+    "end": "2027-08-06",
+    "title": "Last day to drop with a WF",
+    "kind": "deadline",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/drop-with-wf-ends"
+  },
+  {
+    "date": "2027-08-09",
+    "end": "2027-08-21",
+    "title": "Final exams",
+    "kind": "exam",
+    "term": "Spring 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2026-2027/final-examination-period"
+  },
+  {
+    "date": "2027-09-06",
+    "end": "2027-09-06",
+    "title": "Labour Day",
+    "kind": "holiday",
+    "term": "Fall 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2027-2028/labour-day"
+  },
+  {
+    "date": "2027-09-08",
+    "end": "2027-09-08",
+    "title": "Classes begin",
+    "kind": "term",
+    "term": "Fall 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2027-2028/classes-begin"
+  },
+  {
+    "date": "2027-10-09",
+    "end": "2027-10-17",
+    "title": "Reading Week",
+    "kind": "term",
+    "term": "Fall 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2027-2028/reading-week"
+  },
+  {
+    "date": "2027-10-11",
+    "end": "2027-10-11",
+    "title": "Thanksgiving",
+    "kind": "holiday",
+    "term": "Fall 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2027-2028/thanksgiving"
+  },
+  {
+    "date": "2027-12-07",
+    "end": "2027-12-07",
+    "title": "Classes end",
+    "kind": "term",
+    "term": "Fall 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2027-2028/classes-end"
+  },
+  {
+    "date": "2027-12-08",
+    "end": "2027-12-08",
+    "title": "Study days, no classes",
+    "kind": "exam",
+    "term": "Fall 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2027-2028/pre-examination-study-days"
+  },
+  {
+    "date": "2027-12-09",
+    "end": "2027-12-23",
+    "title": "Final exams",
+    "kind": "exam",
+    "term": "Fall 2027",
+    "url": "https://uwaterloo.ca/important-dates/undergraduate/2027-2028/final-examination-period"
+  }
+]
