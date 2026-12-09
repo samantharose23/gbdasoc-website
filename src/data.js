@@ -166,10 +166,10 @@ export const DATA = {
     ],
     // Logos go in public/images/partners/. Sun Life's is the official SVG from sunlife.ca.
     // From "Approved Sponsors and How to Use Them" (SharePoint). A partner without a logo file shows a text wordmark.
-    partners: [
-      { name: 'Sun Life', what: 'MOSAIC 2025', logo: '/images/partners/sun-life.svg' },
-      { name: 'Beavertails KW', what: 'Winter 2026', logo: null },
-    ],
+    // Empty on purpose: Samantha asked to show only "Partner with us" (2026-12-09). The Past partners row
+    // comes back on its own if partners are added here again, for example
+    // { name: 'Sun Life', what: 'MOSAIC 2025', logo: '/images/partners/sun-life.svg' }.
+    partners: [],
   },
   roles: [
     { id: 'dir', title: 'Director', blurb: 'Lead a portfolio (events, marketing, finance, design…) for the term.', commit: '5–7 hrs / week' },
