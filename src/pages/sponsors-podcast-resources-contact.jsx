@@ -1,5 +1,4 @@
 import React from 'react';
-import { sendForm, FORM_ERROR } from '../lib/forms.js';
 import { DATA } from '../data.js';
 import { Reveal, GlowField, PageHero, SearchIcon } from '../components/core.jsx';
 import { SplitHeading } from '../components/scene.jsx';
@@ -100,34 +99,38 @@ function Resources() {
   );
 }
 
+// The society inbox. There is no contact form: it had no inbox to send to, so people email us directly.
+const EMAIL = 'gbdasoc@gmail.com';
+
+function EmailCard() {
+  const [copied, setCopied] = React.useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(EMAIL); } catch (e) { window.prompt('Copy our email address:', EMAIL); return; }
+    setCopied(true); setTimeout(() => setCopied(false), 2200);
+  };
+  return (
+    <div className="bg-sky" style={{ borderRadius: 36, padding: 'clamp(24px,4vw,48px)', display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <span className="label">Email us</span>
+      <h2 className="display gt gt-sky" style={{ fontSize: 'clamp(28px,2.7vw,42px)', margin: 0 }}>gbdasoc@<wbr />gmail.com</h2>   {/* on a very narrow phone it breaks after the @, never mid-word */}
+      <p className="lead" style={{ margin: 0 }}>Questions, ideas, collabs or help with an event. We usually reply within a few days.</p>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+        <a className="btn" href={`mailto:${EMAIL}`}>Write an email <span className="arr">↗</span></a>
+        <button className="chip" onClick={copy} aria-live="polite" style={{ height: 44, padding: '0 18px', fontSize: 14.5 }}>{copied ? 'Copied ✓' : 'Copy address'}</button>
+      </div>
+      <p style={{ margin: 0, fontSize: 15, color: 'var(--ink-2)' }}>Quicker question? <a href="https://www.instagram.com/gbdasoc/" target="_blank" rel="noreferrer" style={{ color: 'var(--ink)', textDecoration: 'underline' }}>DM us on Instagram</a>.</p>
+    </div>
+  );
+}
+
 function Contact() {
-  const [sent, setSent] = React.useState(false);
-  const [err, setErr] = React.useState('');
-  const [name, setName] = React.useState('');
   return (
     <div className="page-enter">
-      <PageHero eyebrow="Say hi to" title="GBDA Society" grad="sky" palette="sky" lead="Questions, ideas or collabs? Drop us a message or DM us on Instagram." />
+      <PageHero eyebrow="Say hi to" title="GBDA Society" grad="sky" palette="sky" lead="Questions, ideas or collabs? Email us or DM us on Instagram." />
       <section className="sect" style={{ paddingTop: 20 }}>
         <div className="wrap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,380px),1fr))', gap: 'clamp(30px,5vw,70px)', alignItems: 'start' }}>
-          <div className="bg-sky" style={{ borderRadius: 36, padding: 'clamp(24px,4vw,48px)' }}>
-            {sent ? (
-              <div className="page-enter" style={{ minHeight: 360, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
-                <h2 className="display gt gt-sky" style={{ fontSize: 'clamp(48px,6vw,84px)' }}>{sent === 'email' ? 'Almost there' : 'Message sent!'}</h2>
-                <p className="lead">{sent === 'email' ? `Your email app opened with your message ready${name ? `, ${name.split(' ')[0]}` : ''}. Press send and we usually reply within a few days.` : `Thanks${name ? `, ${name.split(' ')[0]}` : ''}. We usually reply within a few days.`}</p>
-                <button className="btn ghost" style={{ alignSelf: 'flex-start' }} onClick={() => setSent(false)}>Send another</button>
-              </div>
-            ) : (
-              <form onSubmit={async (e) => { e.preventDefault(); setErr(''); try { setSent(await sendForm(e.currentTarget, { form: 'Contact' })); } catch (x) { console.error(x); setErr(FORM_ERROR); } }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <label className="field"><span className="label">Name</span><input name="name" value={name} onChange={(e) => setName(e.target.value)} required /></label>
-                <label className="field"><span className="label">Email</span><input name="email" type="email" required /></label>
-                <label className="field"><span className="label">Message</span><textarea name="message" required /></label>
-                <button className="btn" style={{ alignSelf: 'flex-start' }}>Send message <span className="arr">→</span></button>
-                {err && <p role="alert" style={{ margin: 0, color: 'var(--pink-text)' }}>{err}</p>}
-              </form>
-            )}
-          </div>
+          <EmailCard />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-            {[['Email', 'gbdasoc@gmail.com', 'mailto:gbdasoc@gmail.com'], ['Instagram', '@gbdasoc', 'https://www.instagram.com/gbdasoc/'], ['LinkedIn', 'GBDA Society', 'https://www.linkedin.com/company/gbda-society/'], ['Discord', 'GBDA Society server', 'https://discord.com/invite/ESfdWT8'], ['YouTube', '@gbdasoc', 'https://www.youtube.com/@gbdasoc'], ['Spotify', 'GBDA On Air', DATA.podcast.spotify], ['Find us', '125 St Patrick St, Stratford, ON', 'https://www.google.com/maps/search/?api=1&query=125+St+Patrick+St+Stratford+ON']].map(([k, v, h], i) => (
+            {[['Instagram', '@gbdasoc', 'https://www.instagram.com/gbdasoc/'], ['LinkedIn', 'GBDA Society', 'https://www.linkedin.com/company/gbda-society/'], ['Discord', 'GBDA Society server', 'https://discord.com/invite/ESfdWT8'], ['YouTube', '@gbdasoc', 'https://www.youtube.com/@gbdasoc'], ['Spotify', 'GBDA On Air', DATA.podcast.spotify], ['Find us', '125 St Patrick St, Stratford, ON', 'https://www.google.com/maps/search/?api=1&query=125+St+Patrick+St+Stratford+ON']].map(([k, v, h], i) => (
               <Reveal key={k} delay={i * 90}>
                 <a href={h || '#'} target={h ? '_blank' : undefined} rel="noreferrer" onClick={h ? undefined : (e) => e.preventDefault()} data-hover=""
                   style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 20, padding: '28px 0', borderTop: '1px solid var(--line)', color: 'var(--ink)' }}>
