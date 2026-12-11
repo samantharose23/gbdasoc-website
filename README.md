@@ -88,7 +88,7 @@ set `status: 'upcoming'` until it has one.
 
 ## How the site updates itself (since 2026-12-09)
 
-- The code lives on GitHub at samantharose23/gbdasoc-website (public). Netlify builds and publishes every push to `main`, so there is no more dragging `dist` onto Netlify.
+- The code lives on GitHub at gbdasoc/gbdasoc-website (public, owned by the society GitHub account gbdasoc, signed up with gbdasoc@gmail.com). Netlify builds and publishes every push to `main`, so there is no more dragging `dist` onto Netlify.
 - Every build, and a GitHub Action every morning at 6am (`.github/workflows/refresh-events.yml`), runs `scripts/sync-luma.mjs`, which pulls:
   - GBDA Society events from the Luma calendar (`src/luma-events.json`)
   - Stratford School events from the school's iCal feed (`src/school-events.json`)
